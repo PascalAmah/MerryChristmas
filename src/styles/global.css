@@ -86,6 +86,19 @@ section { padding:6rem max(1.5rem,calc((100% - 68rem)/2)) }
 .overlay.show .gift-line { opacity:1; translate:0 0 }
 .gift-card .btn { margin-top:1.75rem; animation:rise .8s var(--ease) .9s both }
 .overlay:not(.show) .gift-card .btn { animation:none; opacity:0 }
+/* wishes */
+.wishes { gap:1.5rem }
+.wishes .stack { max-width:36rem }
+.wish-form { display:grid; gap:1rem; width:min(100%,32rem); text-align:left; margin-top:1rem }
+.wish-form label { display:grid; gap:.4rem }
+.wish-form label span { color:var(--color-gold); font-size:.8rem; letter-spacing:.14em; text-transform:uppercase }
+.wish-form input,.wish-form textarea { width:100%; padding:.85rem 1rem; border-radius:12px; border:1px solid #d6b47740; background:#071a14cc; color:var(--color-ivory); font:inherit; line-height:1.6; transition:border-color .3s,box-shadow .3s }
+.wish-form textarea { resize:vertical; min-height:7.5rem }
+.wish-form input::placeholder,.wish-form textarea::placeholder { color:#b8b9ad80 }
+.wish-form input:focus,.wish-form textarea:focus { outline:none; border-color:var(--color-gold); box-shadow:0 0 0 3px #d6b47733 }
+.wish-form .btn { justify-self:center; margin-top:.5rem }
+.form-status { min-height:1.5em; text-align:center; color:var(--color-gold); font-size:.9rem }
+.form-status.error { color:#f0a0a0 }
 /* finale */
 .finale { position:relative; overflow:hidden }
 .finale .stack { align-items:center }

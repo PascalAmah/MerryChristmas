@@ -122,6 +122,32 @@ audio.addEventListener('pause', sync);
 audio.addEventListener('error', () => (music.hidden = true));
 music.addEventListener('click', () => (audio.paused ? audio.play().catch(() => (music.hidden = true)) : audio.pause()));
 
+// Wish form (Formspree)
+const wishForm = $<HTMLFormElement>('#wishForm');
+const wishStatus = $<HTMLElement>('#wishStatus');
+const wishBtn = wishForm.querySelector<HTMLButtonElement>('button[type=submit]')!;
+wishForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  wishBtn.disabled = true;
+  wishStatus.classList.remove('error');
+  wishStatus.textContent = 'Sending your wish…';
+  try {
+    const res = await fetch(wishForm.action, {
+      method: 'POST',
+      body: new FormData(wishForm),
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) throw new Error();
+    wishForm.reset();
+    wishStatus.textContent = 'Your wish has been sent with love ✦ Thank you.';
+  } catch {
+    wishStatus.classList.add('error');
+    wishStatus.textContent = 'Something went wrong. Please try again in a moment.';
+  } finally {
+    wishBtn.disabled = false;
+  }
+});
+
 // Share link: use the address being viewed if no production URL was set at build time.
 const share = $<HTMLAnchorElement>('#share');
 let url = $<HTMLLinkElement>('link[rel=canonical]').href;

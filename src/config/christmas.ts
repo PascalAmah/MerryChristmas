@@ -4,6 +4,7 @@ export const config = {
   signature: 'With love, Pascal.',
   audio: '/silent-night.mp3',
   share: 'I found a little Christmas surprise for you. Open this:',
+  formspree: 'https://formspree.io/f/xgvwedov',
   letter: [
     "Christmas is more than decorations, gifts and celebrations. It's about the people who make life meaningful.",
     "It's about the love we share, the memories we create, the moments we cherish, and the blessings of having one another.",

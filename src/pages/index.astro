@@ -1,5 +1,5 @@
 ---
-import { Music, Pause, ArrowUp, Share2, Gift, Star, X } from '@lucide/astro';
+import { Music, Pause, ArrowUp, Share2, Gift, Star, X, Send } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import Tree from '../components/Tree.astro';
 import { config } from '../config/christmas';
@@ -7,7 +7,7 @@ import { config } from '../config/christmas';
 <Base>
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
   <nav aria-label="Sections">
-    <a href="#home">Home</a><a href="#message">Message</a><a href="#surprise">Surprise</a>
+    <a href="#home">Home</a><a href="#message">Message</a><a href="#surprise">Surprise</a><a href="#wishes">Wishes</a>
   </nav>
   <main>
     <header id="home" class="hero">
@@ -54,6 +54,27 @@ import { config } from '../config/christmas';
         <p class="sign">{config.signature}</p>
         <a id="share" class="btn" data-text={config.share} href={`https://wa.me/?text=${encodeURIComponent(`${config.share} ${new URL('/', Astro.site).href}`)}`} target="_blank" rel="noopener"><Share2 size={18} aria-hidden="true"/> Share on WhatsApp</a>
       </div>
+    </section>
+
+    <section id="wishes" class="center wishes">
+      <div data-reveal class="stack">
+        <p class="eyebrow">A little note back</p>
+        <h2>Leave a wish for me.</h2>
+        <p>Your words would mean the world. Send a Christmas wish or just say hello.</p>
+      </div>
+      <form class="wish-form" id="wishForm" action={config.formspree} method="POST" data-reveal>
+        <label>
+          <span>Your name</span>
+          <input type="text" name="name" autocomplete="name" placeholder="e.g. Maria" required maxlength="80" />
+        </label>
+        <label>
+          <span>Your wish</span>
+          <textarea name="message" rows="4" placeholder="Write a little something…" required maxlength="600"></textarea>
+        </label>
+        <input type="hidden" name="_subject" value="A new Christmas wish ✦" />
+        <button class="btn" type="submit"><Send size={18} aria-hidden="true"/> Send your wish</button>
+        <p class="form-status" id="wishStatus" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
   <footer>Made with love this Christmas · 2026 <a href="#home" class="round" aria-label="Back to top"><ArrowUp size={18}/></a></footer>
