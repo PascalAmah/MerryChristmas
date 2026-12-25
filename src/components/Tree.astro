@@ -1,0 +1,27 @@
+---
+const lights = Array.from({ length: 54 }, (_, i) => {
+  const t = (i + 1) / 55, a = i * 2.4;
+  return { x: 200 + Math.sin(a) * t * 128, y: 80 + t * 345, d: (i % 7) * .55 };
+});
+const sparkles = Array.from({ length: 14 }, (_, i) => ({
+  x: 40 + ((i * 73) % 320), y: 30 + ((i * 137) % 400), d: (i % 5) * .7, s: 3 + (i % 3),
+}));
+---
+<div class="tree-halo"></div>
+<svg viewBox="0 0 400 500" class="tree" aria-hidden="true">
+  <defs>
+    <linearGradient id="treeFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d6b4a"/><stop offset="1" stop-color="#153a2a"/>
+    </linearGradient>
+    <radialGradient id="starGlow"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".9"/><stop offset="1" stop-color="#D6B477" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="468" rx="165" ry="14" fill="#D6B477" opacity=".14"/>
+  <path d="M184 420h32v48h-32z" fill="#5a4328"/>
+  <g fill="url(#treeFill)" stroke="#3e8260" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M200 190 345 430Q200 465 55 430Z"/><path d="M200 120 315 320Q200 350 85 320Z"/><path d="M200 55 280 210Q200 235 120 210Z"/>
+  </g>
+  {lights.map((l) => <circle class="light" cx={l.x} cy={l.y} r="3.4" style={`animation-delay:${l.d}s`}/>)}
+  {sparkles.map((s) => <path class="spark" d={`M${s.x} ${s.y - s.s}L${s.x + s.s * .35} ${s.y - s.s * .35}L${s.x + s.s} ${s.y}L${s.x + s.s * .35} ${s.y + s.s * .35}L${s.x} ${s.y + s.s}L${s.x - s.s * .35} ${s.y + s.s * .35}L${s.x - s.s} ${s.y}L${s.x - s.s * .35} ${s.y - s.s * .35}Z`} fill="#F8F5EC" style={`animation-delay:${s.d}s`}/>)}
+  <circle cx="200" cy="46" r="46" fill="url(#starGlow)"/>
+  <path class="star" d="m200 18 9 26 27 1-21 17 8 27-23-16-23 16 8-27-21-17 27-1z" fill="#E8C98A"/>
+</svg>

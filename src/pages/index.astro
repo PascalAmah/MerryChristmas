@@ -1,0 +1,74 @@
+---
+import { Music, Pause, ArrowUp, Share2, Gift, Star, X } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import Tree from '../components/Tree.astro';
+import { config } from '../config/christmas';
+---
+<Base>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+  <nav aria-label="Sections">
+    <a href="#home">Home</a><a href="#message">Message</a><a href="#surprise">Surprise</a>
+  </nav>
+  <main>
+    <header id="home" class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="snow" aria-hidden="true">{Array.from({ length: 36 }, (_, i) => <i style={`left:${(i * 37) % 100}%;--s:${2 + (i % 3)}px;animation-duration:${9 + (i % 6) * 2.2}s;animation-delay:-${(i * 7) % 19}s;opacity:${0.35 + (i % 4) * 0.15}`}/>)}</div>
+      <div class="copy">
+        <p class="eyebrow">A season of love &amp; togetherness</p>
+        <h1 id="greeting">Merry Christmas!</h1>
+        <p class="lead">May your heart be filled with love, your home with laughter, and your days with beautiful moments.</p>
+        <a class="btn" href="#message">Explore the magic</a>
+        <p class="small"><Star size={14} aria-hidden="true"/> Made with love, just for you.</p>
+      </div>
+      <div class="tree-wrap" aria-hidden="true"><Tree /></div>
+    </header>
+
+    <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+    <section id="message" class="letter">
+      <article data-reveal>
+        <p class="eyebrow">A little message</p>
+        <h2>From the heart.</h2>
+        {config.letter.map((p, i) => <p class="line" style={`--i:${i}`}>{p}</p>)}
+      </article>
+    </section>
+
+    <section id="surprise" class="center">
+      <div data-reveal class="stack">
+        <p class="eyebrow">Just for you</p>
+        <h2>There's a little something for you.</h2>
+        <p>Because the best gifts aren't always wrapped in paper.</p>
+      </div>
+      <button id="unwrap" class="gift" aria-expanded="false" aria-controls="reveal" aria-label="Unwrap your surprise">
+        <span class="lid"></span><span class="box"></span><span class="ribbon"></span>
+      </button>
+      <button class="btn" id="unwrapBtn" aria-expanded="false" aria-controls="giftOverlay"><Gift size={18} aria-hidden="true"/> Unwrap your surprise</button>
+      <p class="hint" id="unwrappedHint" hidden>Your gift is open ✦</p>
+    </section>
+
+    <section class="center finale">
+      <div data-reveal class="stack">
+        <div class="big-star" aria-hidden="true">✦</div>
+        <h2>May the magic of Christmas stay with us.</h2>
+        <p>May we continue to find joy in the little things, strength in one another, and love in every season.</p>
+        <p class="sign">{config.signature}</p>
+        <a id="share" class="btn" data-text={config.share} href={`https://wa.me/?text=${encodeURIComponent(`${config.share} ${new URL('/', Astro.site).href}`)}`} target="_blank" rel="noopener"><Share2 size={18} aria-hidden="true"/> Share on WhatsApp</a>
+      </div>
+    </section>
+  </main>
+  <footer>Made with love this Christmas · 2026 <a href="#home" class="round" aria-label="Back to top"><ArrowUp size={18}/></a></footer>
+  <div id="giftOverlay" class="overlay" hidden>
+    <div class="gift-card" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+      <button id="closeGift" class="round close" aria-label="Close surprise"><X size={18} aria-hidden="true"/></button>
+      <div class="card-star" aria-hidden="true">✦</div>
+      <p class="eyebrow">Inside the box</p>
+      <h2 id="giftTitle">A little gift for you.</h2>
+      {config.surprise.map((p, i) => <p class={i === 1 ? 'gift-line accent' : 'gift-line'} style={`--i:${i}`}>{p}</p>)}
+      <button id="closeGiftBtn" class="btn"><Star size={18} aria-hidden="true"/> Keep the magic</button>
+    </div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <audio id="audio" src={config.audio} loop preload="none"></audio>
+  <button id="music" class="round music" aria-label="Play music" aria-pressed="false"><span class="off"><Music size={18}/></span><span class="on"><Pause size={18}/></span></button>
+  <script>import '../scripts/christmas';</script>
+</Base>
